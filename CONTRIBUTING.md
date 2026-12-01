@@ -26,15 +26,16 @@ changes it.
   [container image](https://github.com/alrayyes/vale) that carries its style
   packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
   Dependabot bumps it there.
-- **[gitleaks](https://github.com/gitleaks/gitleaks)**, on your `PATH`. The
+- **[gitleaks](https://github.com/gitleaks/gitleaks)**, from the image
+  `.github/gitleaks/Dockerfile` pins, through `scripts/hook-tool.sh`. The
   pre-commit hook scans the staged changes and the pre-push hook scans the whole
   history; CI scans the whole history again on every pull request. Findings are
   redacted in the output. The rules are gitleaks's defaults, extended from
   `.gitleaks.toml`.
 - **[GoReleaser](https://goreleaser.com/)**, for `goreleaser check` in the
-  pre-push hook, which validates `.goreleaser.yaml` on every push. Reproducing
-  a full release build locally needs it too, but that's not what makes it a
-  prerequisite here.
+  pre-push hook, which validates `.goreleaser.yaml` on every push. The hook
+  runs it from the image `.github/goreleaser/Dockerfile` pins, so it needs
+  nothing beyond Docker.
 
 ## Getting set up
 

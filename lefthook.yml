@@ -8,10 +8,13 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: hook-tool-test
+      run: ./scripts/test-hook-tool.sh
+
     # The whole history rather than the unpushed range: it takes well under a
     # second at this size, and CI does the same (rules/secrets.md).
     - name: gitleaks
-      run: gitleaks git --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
 
     - run: bun run lint .
 
@@ -84,7 +87,7 @@ pre-push:
         -e GOMODCACHE=/gomod -v "$HOME/.cache/go-mod-docker:/gomod"
         golang:1.27.2-bookworm go test -cover ./...
 
-    - run: goreleaser check
+    - run: ./scripts/hook-tool.sh goreleaser check
 
     # Pinned, same rule as golangci-lint above. Never a floating :latest.
     - run: >-
@@ -114,7 +117,7 @@ pre-commit:
   parallel: true
   jobs:
     - name: gitleaks
-      run: gitleaks git --staged --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
 
     - run: bun run lint:fix {staged_files}
       glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
