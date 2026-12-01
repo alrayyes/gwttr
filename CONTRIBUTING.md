@@ -21,9 +21,11 @@ changes it.
   to 2.14.0, the same version CI runs. Both stop a locally installed copy
   from quietly drifting apart from what CI runs, which is the reason a hook
   can pass and the pipeline still fail.
-- **[Vale](https://vale.sh/)** for prose style. The pre-commit hook runs it, so
-  a commit touching Markdown needs it on your `PATH`. Run `vale sync` once after
-  cloning to fetch the style packages, which aren't committed.
+- **[Vale](https://vale.sh/)** for prose style needs nothing installed beyond
+  Docker: `scripts/vale.sh` runs it from a
+  [container image](https://github.com/alrayyes/vale) that carries its style
+  packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
+  Dependabot bumps it there.
 - **[gitleaks](https://github.com/gitleaks/gitleaks)**, on your `PATH`. The
   pre-commit hook scans the staged changes and the pre-push hook scans the whole
   history; CI scans the whole history again on every pull request. Findings are
