@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4](https://github.com/alrayyes/gwttr/compare/v1.6.3...v1.6.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* keep Biome on code files and markdownlint in lint:md ([a23ef01](https://github.com/alrayyes/gwttr/commit/a23ef01dffaba645e5331dd6b7d33a4a63126e5a))
+
 ## [1.6.3](https://github.com/alrayyes/gwttr/compare/v1.6.2...v1.6.3) (2026-10-27)
 
 
