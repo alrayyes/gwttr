@@ -7,25 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": [
-			"**",
-			"!node_modules",
-			"!dist",
-			"!CHANGELOG.md",
-			"!*.json",
-			"!*.jsonc",
-			"!*.js",
-			"!*.mjs",
-			"!*.cjs",
-			"!*.ts",
-			"!*.mts",
-			"!*.cts",
-			"!*.jsx",
-			"!*.tsx",
-			"!*.css",
-			"!*.graphql",
-			"!.claude"
-		]
+		"includes": ["**", "!node_modules", "!dist", "!CHANGELOG.md", "!.claude"]
 	},
 	"formatter": {
 		"enabled": true,
