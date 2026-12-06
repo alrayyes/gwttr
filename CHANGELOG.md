@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.5](https://github.com/alrayyes/gwttr/compare/v1.6.4...v1.6.5) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** name the Pages artifact per attempt so a re-run can deploy ([12233b6](https://github.com/alrayyes/gwttr/commit/12233b611361100bac89d1420f1feba68133cb2c))
+
 ## [1.6.4](https://github.com/alrayyes/gwttr/compare/v1.6.3...v1.6.4) (2026-12-06)
 
 
