@@ -7,7 +7,25 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/*.md"]
+		"includes": [
+			"**",
+			"!node_modules",
+			"!dist",
+			"!CHANGELOG.md",
+			"!*.json",
+			"!*.jsonc",
+			"!*.js",
+			"!*.mjs",
+			"!*.cjs",
+			"!*.ts",
+			"!*.mts",
+			"!*.cts",
+			"!*.jsx",
+			"!*.tsx",
+			"!*.css",
+			"!*.graphql",
+			"!.claude"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -30,6 +48,22 @@
 			"source": {
 				"organizeImports": "on"
 			}
+		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"enabled": true
 		}
 	}
 }
