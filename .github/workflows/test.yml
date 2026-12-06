@@ -71,6 +71,8 @@ jobs:
     name: Assemble reports
     needs: test
     runs-on: ubuntu-24.04
+    outputs:
+      pages-artifact: ${{ steps.pages-artifact.outputs.name }}
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -122,10 +124,17 @@ jobs:
           </html>
           HTML
 
+      # Passed on as an output, so rerunning only the deploy still asks for the
+      # artifact that was uploaded.
+      - id: pages-artifact
+        run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload Pages artifact
         if: ${{ github.event_name == 'push' }}
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
+          # Named per attempt: a rerun keeps the earlier attempt's artifact, and
+          # deploy-pages fails when two share a name.
+          name: ${{ steps.pages-artifact.outputs.name }}
           path: site
 
   deploy:
@@ -144,6 +153,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.reports.outputs.pages-artifact }}
 
       # The deploy succeeds whether or not the URL serves, so fetch the real
       # file. The retries cover the CDN catching up.
