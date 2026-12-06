@@ -68,7 +68,7 @@ service means writing another `Source`, not touching `Report`.
 - **pre-commit** judges only what the commit contains. Every job is handed the
   staged files, so a half-finished file elsewhere in the tree can't fail, or be
   rewritten by, a commit. It formats what it can and stages the result: Biome
-  writes JSON, Prettier writes Markdown and YAML, and `golangci-lint fmt`
+  writes JSON, Biome writes Markdown and YAML, and `golangci-lint fmt`
   writes Go. Tools that can't take a file list (`golangci-lint run`, builds,
   `docker build`) run in pre-push and CI instead.
 - **commit-msg** runs [commitlint](https://commitlint.js.org/). Commits follow
@@ -93,7 +93,7 @@ You can run any of them by hand:
 
 ```shell
 bun run lint          # Biome
-bun run format:check  # Prettier, report only
+bun run format:check  # Biome, report only
 bun run md:lint       # markdownlint
 go test ./...
 ```

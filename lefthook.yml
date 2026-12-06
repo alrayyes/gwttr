@@ -22,9 +22,9 @@ pre-push:
     # may write.
     - run: bun run sort-package-json:check
 
-    # Piped, because Prettier decides the layout and markdownlint then judges
-    # what Prettier produced. The other order has markdownlint reporting on
-    # something Prettier is about to rewrite. Check mode only — nothing under a
+    # Piped, because Biome decides the layout and markdownlint then judges
+    # what Biome produced. The other order has markdownlint reporting on
+    # something Biome is about to rewrite. Check mode only — nothing under a
     # push may write.
     - name: prose and yaml
       group:
@@ -127,13 +127,13 @@ pre-commit:
       glob: "package.json"
       stage_fixed: true
 
-    # Piped, same order as pre-push, with Prettier writing rather than
-    # checking: Prettier decides the layout, markdownlint then judges it.
+    # Piped, same order as pre-push, with Biome writing rather than
+    # checking: Biome decides the layout, markdownlint then judges it.
     - name: prose and yaml
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: biome-format
             glob: "*.{md,yml,yaml}"
             run: bun run format {staged_files}
             stage_fixed: true
