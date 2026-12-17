@@ -96,7 +96,8 @@ anyone to import.
 Every push to `main` publishes the test and coverage reports:
 
 - [Test results][tests] as JUnit XML
-- [Coverage][cov] as an HTML view
+- [Coverage][cov] as an HTML view, built by `ReportGenerator`: a summary and a
+  sortable table
 - [Coverage][cov-xml] as Cobertura XML
 
 [tests]: https://apis.ryankes.eu/gwttr/reports/tests/junit.xml

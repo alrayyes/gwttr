@@ -11,6 +11,9 @@ pre-push:
     - name: hook-tool-test
       run: ./scripts/test-hook-tool.sh
 
+    - name: coverage-report-test
+      run: ./scripts/test-coverage-report.sh
+
     # The whole history rather than the unpushed range: it takes well under a
     # second at this size, and CI does the same (rules/secrets.md).
     - name: gitleaks
