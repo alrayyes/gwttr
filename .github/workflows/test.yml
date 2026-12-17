@@ -98,7 +98,6 @@ jobs:
           mkdir -p site/reports/tests site/reports/coverage
           grep -v '/cmd/gwttr/main.go:' coverage.txt > site/reports/coverage/coverage.txt
           go tool gocover-cobertura < site/reports/coverage/coverage.txt > site/reports/coverage/coverage.xml
-          go tool cover -html=site/reports/coverage/coverage.txt -o site/reports/coverage/index.html
           cp junit.xml site/reports/tests/junit.xml
           grep -q '<coverage ' site/reports/coverage/coverage.xml
           cat > site/reports/index.html <<HTML
@@ -123,6 +122,24 @@ jobs:
           </body>
           </html>
           HTML
+
+      # The stock Go cover page opens on one file with no total, a legend
+      # over its first line and no viewport tag. ReportGenerator builds a
+      # summary and a sortable table from the Cobertura file.
+      - name: Build the coverage page
+        uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4 # 5.6.3
+        with:
+          reports: site/reports/coverage/coverage.xml
+          targetdir: site/reports/coverage
+          reporttypes: Html_Light
+
+      - name: Check the coverage page
+        run: |
+          grep -q 'viewport' site/reports/coverage/index.html
+          grep -qi 'line coverage' site/reports/coverage/index.html
+
+      - name: Check the coverage page is ReportGenerator's
+        run: ./scripts/test-coverage-report.sh && shellcheck scripts/test-coverage-report.sh
 
       # Passed on as an output, so rerunning only the deploy still asks for the
       # artifact that was uploaded.
