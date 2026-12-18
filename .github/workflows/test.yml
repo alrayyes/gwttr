@@ -99,6 +99,7 @@ jobs:
           grep -v '/cmd/gwttr/main.go:' coverage.txt > site/reports/coverage/coverage.txt
           go tool gocover-cobertura < site/reports/coverage/coverage.txt > site/reports/coverage/coverage.xml
           cp junit.xml site/reports/tests/junit.xml
+          python3 scripts/tests-index.py site/reports/tests
           grep -q '<coverage ' site/reports/coverage/coverage.xml
           cat > site/reports/index.html <<HTML
           <!doctype html>
