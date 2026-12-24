@@ -36,3 +36,9 @@ jobs:
       # non-canonical version string, or a go.sum entry nothing imports anymore.
       - name: go mod tidy
         run: go mod tidy -diff
+      # Report-only: prints functions nothing reaches that .deadcode-allow
+      # doesn't list. A finding passes, a broken run fails. Not a hook.
+      - name: deadcode (report-only)
+        run: scripts/deadcode-report
+      - name: the dead-code report's cases
+        run: sh scripts/test-deadcode-report && shellcheck scripts/deadcode-report scripts/test-deadcode-report

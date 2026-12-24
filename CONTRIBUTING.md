@@ -141,3 +141,21 @@ symptom is a release with no binaries on it.
 
 `.release-please-manifest.json` holds the current version. If a release ever
 goes wrong, correct that file rather than the tag.
+
+## Dead code
+
+[`deadcode`](https://pkg.go.dev/golang.org/x/tools/cmd/deadcode) reports
+functions no `main` can reach, including exported ones. Tests don't count as
+callers. It's pinned as a tool in `go.mod` and is report-only: CI runs
+`scripts/deadcode-report`, which prints what's new and passes either way. It
+runs once for each of `linux`, `darwin` and `windows`, and reports a function
+only if it's dead in all of them.
+
+```sh
+scripts/deadcode-report        # what's new, report-only
+scripts/test-deadcode-report   # the report's own cases
+```
+
+`.deadcode-allow` lists the findings to keep quiet about, one `<package>
+<function>` per line. Rewrite it with `scripts/deadcode-report --list`,
+redirected into the file.
